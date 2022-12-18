@@ -3,7 +3,12 @@
 This page captures design choices, design resources and links to concrete designs.
 Components and technologies are chosen to provide a low cost UX module that can be manufactured in high volume using automated assembly techniques.
 
-All module designs shall contain a display and an input device, typically based on switches.
+All module designs shall include these components:
+- A display, typically Pixel based OLED, character based LCD, pixel based LCD, pixel based eInk
+- One or more input devices, typically button(s), joystick or Rotary Encoders
+- A buzzer/speaker
+
+It should be possible to omit one or more of the standard components by not populating the components and supporting components during assembly. The driver library should auto-detect the absence of components without requiring changes. Driver software may be optimized for size by actively disabling features using predefined preprocessor macros such as: DISABLE_SPEAKER, DISABLE_ROTARY_ENCODER
 
 ## Common design choices
 
@@ -17,6 +22,7 @@ All module designs shall contain a display and an input device, typically based 
   3. SCL (I2C clock)
   4. SDA (I2C data)
   5. INT (Interrupt for keypress capture - optional)
+  6. SPK (connected to a buzzer/speaker via a driver MOSFET)
   6. VDIS? (Display voltage supply, typically 6.5 - 9V)
      Can be omitted if the display module or UX module contains a boost converter)
 
@@ -39,62 +45,7 @@ Displays can be either a display with a display controller and a flex-PCB cable 
 - Discrete tactile switches in Up, Down, Left, Right, OK, Cancel pattern
 - Joystick Digital X, Y, Push
 - Rotary Encoder Left/Right/Push via A, B, Switch pins
-  - APIs
-    - RawEncoder
-      - Features
-        Configurable debounce period
-      - Properties
-        - interfaceMode: (POLLING, INTERRUPT)
-        - port/pin
-        - debounceTimeMillis: uint32_t
-        - debounceDurationMillis: uint_8 (20ms)
-        - callbackFunction: std::function<RawState()> or nullptr
-        - rawState: RawState
-          Maintained and returned when calling getRawState or when generating callback
-          - rotationPosition: int16_t (-n/0/+n, reset to 0 when calling getRawState or when generating Callback)
-          - isPressed: bool
-          - pressedStateDurationMillis: uint16_t
-          - precedingInverseStateDurationMillis: uint16_t
-      - Methods
-        - poll(): bool (returns true if RawState has changed since the last callback or call to `getRawState()`)
-          Must be called at short intervals if not using Interrupt HardwareInterfaceMode).
-          Returns true if state has changed since last callback or call to getRawState()
-        - getRawState(): RawState 
-        - setCallback(std::function<RawState()>)
-    - EventEncoder<T>
-      - Features
-        - Progressive acceleration support for rotation with adjustable agressivity
-        - If using an eventFilter including all Events, the following series of events will be generated when...
-          - Double clicking: ButtonDown, SingleClick, ButtonUp, ButtonDown, DoubleClick, ButtonUp
-          - Clicking and holding down the button for 4 seconds: ButtonDown, LongClick, ClickAndHold, ButtonUp 
-      - Properties
-        - rawEncoder: RawEncoder 
-        - doubleClickMaximumPause (500ms)
-        - longClickMinimumPressDuration (1s)
-        - clickAndHoldMinimumPressDuration (3s)
-        - eventState: EventState
-          Maintained and returned from calls to getEventState() and callbacks
-          - event: Events enum
-          - counterValue
-          - counterMinimum
-          - counterMaximum
-          - eventFilter: uint8 (EventName | EventName ...)
-      - Methods
-        - poll(): bool
-          Returns true if EventState has changed since the last callback or call to `getEventState()`)
-          Must be called at short intervals if not using Interrupt HardwareInterfaceMode.
-        - getEventState(): RawState 
-        - setCallback(std::function<EventState()>)
 
-      - Events (enum)
-        - ButtonDown =   0x00000001
-        - ButtonUp =     0x00000010
-        - SingleClick =  0x00000100
-        - DoubleClick =  0x00001000
-        - TripleClick =  0x00010000
-        - LongClick =    0x00100000
-        - ClickAndHold = 0x01000000
-        - Rotation =     0x10000000
 
 ## Other Components
 
