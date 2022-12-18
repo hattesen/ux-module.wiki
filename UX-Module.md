@@ -1,0 +1,49 @@
+# Overall design choices and resources
+
+This page captures design choices, design resources and links to concrete designs.
+Components and technologies are chosen to provide a low cost UX module that can be manufactured in high volume using automated assembly techniques.
+
+All module designs shall contain a display and an input device, typically based on switches.
+
+## Common design choices
+
+- A single PCB that can be easily integrated into a microcontroller based product.
+- The module can be connected to the host board using a 4/5 pin, 0.1" pitch pin header which allows direct soldering or plug-in via a pin header socket.
+- The module can be fastened/stabilized via 4 mounting holes in the PCB – one in each corner.
+- I2C interface will be used for communication between micro controller and display/input devices.
+- H/W Interface (0.1" pitch pin header)
+  1. GND
+  2. VDD (Voltage supply, typically 3-3.3V)
+  3. SCL (I2C clock)
+  4. SDA (I2C data)
+  5. INT (Interrupt for keypress capture - optional)
+  6. VDIS? (Display voltage supply, typically 6.5 - 9V)
+     Can be omitted if the display module or UX module contains a boost converter)
+
+## Output (Displays)
+
+Displays can be either a display with a display controller and a flex-PCB cable that can be soldered onto the UX Module, or be a display module with a PCB holding the display, interface circuitry (voltage regulater etc) and a 0.1" pin header for host connection.
+**Display technologies**
+- OLED
+  - 0.96", white, 128x64, CH1115 [Shenzhen Allvision Tech N096-6428TSWMG01-H13](https://www.lcsc.com/product-detail/span-style-background-color-ff0-OLED-span-Displays-Modules_Shenzhen-Allvision-Tech-N096-6428TSWMG01-H13_C2890611.html) ([pdf](https://datasheet.lcsc.com/lcsc/2109031030_Shenzhen-Allvision-Tech-N096-6428TSWMG01-H13_C2890611.pdf))
+  - 0.91", white, 128x32
+- LCD (Monochrome, Color)
+- eInk (Monochrome, Bicolor, Tricolor)
+
+
+## Input (Switches)
+
+## Other Components
+
+SMD components will be used, where possible, for automated manufacturing/assembly.
+
+Components should be chosen for high worldwide availability and must have comprehensive design resources (datasheets, 3D design models, [SPICE model](https://en.wikipedia.org/wiki/SPICE)) and must not be end-of-life.
+
+I2C port expander for reading swiches
+- [NXP Semicon PCA9557PW](https://www.lcsc.com/product-detail/I-O-span-style-background-color-ff0-Expanders-span_NXP-Semicon-PCA9557PW-118_C141380.html) ([Datasheet](https://datasheet.lcsc.com/lcsc/1810010521_NXP-Semicon-PCA9557PW-118_C141380.pdf))
+
+
+
+## PCB
+
+Schematic diagrams and PCB will be designed using [KiCAD 6 (transitioning to 7)](https://www.kicad.org/)
