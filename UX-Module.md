@@ -23,11 +23,14 @@ All module designs shall contain a display and an input device, typically based 
 ## Output (Displays)
 
 Displays can be either a display with a display controller and a flex-PCB cable that can be soldered onto the UX Module, or be a display module with a PCB holding the display, interface circuitry (voltage regulater etc) and a 0.1" pin header for host connection.
-**Display technologies**
+
 - OLED
   - 0.96", white, 128x64, CH1115 [Shenzhen Allvision Tech N096-6428TSWMG01-H13](https://www.lcsc.com/product-detail/span-style-background-color-ff0-OLED-span-Displays-Modules_Shenzhen-Allvision-Tech-N096-6428TSWMG01-H13_C2890611.html) ([pdf](https://datasheet.lcsc.com/lcsc/2109031030_Shenzhen-Allvision-Tech-N096-6428TSWMG01-H13_C2890611.pdf))
-  - 0.91", white, 128x32
-- LCD (Monochrome, Color)
+  - 0.91", white, 128x32 [Shenzhen Allvision Tech N091-2832TSWFG04-H15](https://www.lcsc.com/product-detail/span-style-background-color-ff0-OLED-span-Displays-Modules_Shenzhen-Allvision-Tech-N091-2832TSWFG04-H15_C2909625.html) ([pdf](https://datasheet.lcsc.com/lcsc/2111011130_Shenzhen-Allvision-Tech-N091-2832TSWFG04-H15_C2909625.pdf))
+- LCD (Character)
+  - Module, backlit monochrome, 16x2, 5V [HS HS0802](https://www.lcsc.com/product-detail/span-style-background-color-ff0-LCD-span-Displays-Modules_HS-HS0802_C2939933.html) ([pdf](https://datasheet.lcsc.com/lcsc/2201211430_HS-HS0802_C2939933.pdf))
+- LCD (Graphical)
+
 - eInk (Monochrome, Bicolor, Tricolor)
 
 
@@ -42,8 +45,14 @@ Components should be chosen for high worldwide availability and must have compre
 I2C port expander for reading swiches
 - [NXP Semicon PCA9557PW](https://www.lcsc.com/product-detail/I-O-span-style-background-color-ff0-Expanders-span_NXP-Semicon-PCA9557PW-118_C141380.html) ([Datasheet](https://datasheet.lcsc.com/lcsc/1810010521_NXP-Semicon-PCA9557PW-118_C141380.pdf))
 
-
-
 ## PCB
 
 Schematic diagrams and PCB will be designed using [KiCAD 6 (transitioning to 7)](https://www.kicad.org/)
+
+## Drivers, API
+
+C++ firmware drivers for display and inputs will be available as part of the module.
+
+MCU and architecture variants is supported via an interface header file.
+
+An interface header file for Arduino API will also be available (requires `arduino.h`and its dependencies to be available on the include path)
